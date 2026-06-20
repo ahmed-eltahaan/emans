@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#120b16">
+    <link rel="stylesheet" href="./main.css">
+    <title>رسالة حب</title>
+</head>
+<body>
+    <div class="app-shell">
+        <div id="petals" class="petals" aria-hidden="true"></div>
+        <div class="rose-wall" aria-hidden="true"></div>
+
+        <section id="loginScreen" class="screen screen--login is-active" aria-labelledby="loginTitle">
+            <div class="login-card glass">
+                <p class="eyebrow">رسالة خاصة</p>
+                <h1 id="loginTitle">اعتذار صغير  بحب</h1>
+                <p id="typewriter" class="typewriter" aria-live="polite"></p>
+
+                <form id="passwordForm" class="password-form" autocomplete="off">
+                    <label class="sr-only" for="passwordInput">كلمة المرور</label>
+                    <input
+                        id="passwordInput"
+                        name="password"
+                        type="password"
+                        placeholder="اكتب كلمة المرور"
+                        required
+                        aria-describedby="passwordHint passwordError"
+                    />
+                    <button type="submit" class="primary-btn">افتح الرسالة</button>
+                </form>
+
+                <p id="passwordHint" class="hint">تلميح: هي الكلمة اللي بتدي للصفحة كلها دفء.</p>
+                <p id="passwordError" class="error" role="status" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <main id="mainScreen" class="screen screen--main" aria-hidden="true">
+            <audio id="bgMusic" preload="auto" loop></audio>
+
+            <div class="music-player glass">
+                <div class="music-player__info">
+                    <span>الأغنية الحالية</span>
+                    <strong>حماقي - ياللي زعلان</strong>
+                </div>
+                <button id="musicToggle" class="music-toggle" type="button" aria-pressed="false">
+                    تشغيل
+                </button>
+            </div>
+
+            <section class="hero glass reveal">
+                <div class="hero-copy">
+                    <p class="eyebrow">ذكرياتنا</p>
+                    <h2>كل لحظة هنا جزء صغير من قلبي.</h2>
+                    <p class="hero-text">
+                        الصفحة دي بتجمع الصور والفيديو والموسيقى في شكل رومانسي بسيط يليق بالمفاجأة.
+                    </p>
+                </div>
+
+                <div class="hero-message glass">
+                    <p class="eyebrow">رسالة متحركة</p>
+                    <p id="heroMotionText" class="hero-motion-text" aria-live="polite"></p>
+                </div>
+            </section>
+
+            <section class="media-section reveal">
+                <div class="section-head">
+                    <div>
+                        <p class="eyebrow">الذكريات</p>
+                    </div>
+                </div>
+
+                <div class="showcase glass">
+                    <div class="showcase-media" id="showcaseMedia" aria-live="polite"></div>
+                </div>
+
+                <div id="mediaStrip" class="media-strip" aria-label="صور وفيديوهات الذكريات"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="./main.js"></script>
+</body>
+</html>
